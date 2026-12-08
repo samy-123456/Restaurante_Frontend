@@ -23,7 +23,9 @@ export const routes: Routes = [
   { path: 'carta', component: CartaP },
   { path: 'pedido', component: Pedido },
   { path: 'admin/platos', component: PlatoForm,  ...SoloAdmin  },
+  { path: 'admin/platos/nuevo', component: PlatoForm, ...SoloAdmin },
   { path: 'admin/platos/:id', component: PlatoForm,  ...SoloAdmin },
-  {path : 'sinpermiso', component:SinPermiso },
-  { path: 'login', component: Login }
+  { path : 'sinpermiso', component:SinPermiso },
+  { path: 'login', component: Login },
+  { path: '**', redirectTo: '' },
 ];

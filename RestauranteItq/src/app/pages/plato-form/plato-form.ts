@@ -5,6 +5,7 @@ import { MenuApi } from '../../services/menu-api';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Plato } from '../../models/plato';
 import { CommonModule } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [ReactiveFormsModule, CommonModule],
@@ -17,6 +18,9 @@ export class PlatoForm {
   private fb = inject(FormBuilder);
   private platos = inject(MenuApi);
   private router = inject(Router);
+
+  menu = toSignal(this.platos.platos(),
+    { initialValue: [] });
 
   // null = crear · número = editar (viene de /admin/platos/:id)
   id: number | null =

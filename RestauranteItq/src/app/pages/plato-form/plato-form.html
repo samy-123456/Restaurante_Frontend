@@ -39,3 +39,49 @@
   </button>
 
 </form>
+
+<table class=""menu>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Precio</th>
+      <th>Categoria</th>
+    </tr>
+  </thead>
+  @for (p of menu(); track p.id) {
+  <tbody>
+    <tr>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.precio | currency }}</td>
+      <td>{{ p.categoria }}</td>
+    </tr>
+  </tbody>
+  } @empty {
+
+    <p>Cargando Los platos...</p>
+  }
+</table>
+
+<button>Eliminar</button>
+<button>Actualizar</button>
+<section class="menu">
+
+  @for (p of menu(); track p.id) {
+
+    <article class="plato">
+
+      <h2>{{ p.nombre }}</h2>
+
+      <p>{{ p.descripcion }}</p>
+
+      <b>{{ p.precio | currency }}</b>
+
+      <p>Categoría: {{ p.categoria }}</p>
+
+    </article>
+
+  } @empty {
+
+    <p>Cargando el menú…</p>
+  }
+</section>
