@@ -12,7 +12,7 @@ import { MenuApi } from '../services/menu-api';
 export class CartaP {
   private api = inject(MenuApi);
 
-  platos = toSignal(this.api.platos(),
+  platos = toSignal(this.api.listar(),
 
     { initialValue: [] });
 
