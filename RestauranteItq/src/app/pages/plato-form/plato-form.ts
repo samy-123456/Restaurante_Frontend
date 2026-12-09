@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, Validators, FormGroup } from '@angular/forms';
+import { FormBuilder, Validators, FormGroup ,ReactiveFormsModule} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MenuApi } from '../../services/menu-api';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -7,7 +7,7 @@ import { Plato } from '../../models/plato';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule],
   selector: 'app-plato-form',
   styleUrl: './plato-form.css',
   templateUrl: './plato-form.html',

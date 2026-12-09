@@ -3,6 +3,8 @@ import { Component,inject,signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { MenuApi } from '../services/menu-api';
+import { Carrito } from '../services/carrito';
+
 @Component({
   selector: 'app-carta-p',
   imports: [RouterLink,CurrencyPipe],
@@ -12,6 +14,7 @@ import { MenuApi } from '../services/menu-api';
 export class CartaP {
   private api = inject(MenuApi);
 
+  carrito = inject(Carrito);
   platos = toSignal(this.api.listar(),
 
     { initialValue: [] });
