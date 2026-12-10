@@ -6,6 +6,7 @@ import { ItemCarrito } from '../models/carrito';
 export class Carrito {
   // Lo que hay en el carrito. Arranca con lo guardado en el navegador.
   items = signal<ItemCarrito[]>(JSON.parse(localStorage.getItem('carrito') ?? '[]'));
+   mesa = signal<number | null>(Number(localStorage.getItem('mesa')) || null);
 
   // Se recalculan solos cuando cambia items
   cantidad = computed(() => this.items().reduce((suma, i) => suma + i.cantidad, 0));
@@ -15,6 +16,11 @@ export class Carrito {
     // Cada vez que cambia items, se guarda: si recargas la página, el carrito sigue ahí
     effect(() => localStorage.setItem('carrito', JSON.stringify(this.items())));
   }
+   ponerMesa(numero: number) {
+    this.mesa.set(numero);
+    localStorage.setItem('mesa', String(numero));
+  }
+
 
   agregar(plato: Plato) {
     this.items.update(lista => {

@@ -8,6 +8,7 @@ import { rolGuard } from './rolguard';
 import { PlatoForm } from './pages/plato-form/plato-form';
 import { SinPermiso } from './paginas/sin-permiso/sin-permiso';
 import { PlatoLista } from './pages/plato-lista/plato-lista';
+import { PanelPedidos } from './pages/panel-pedidos/panel-pedidos';
 
 const soloAdmin = {
 
@@ -16,16 +17,19 @@ const soloAdmin = {
   data: { roles: ['Administrador'] }
 
 };
-
+const soloAdminMeseroCosina={
+   canActivate: [authGuard, rolGuard],
+  data: { roles: ['Administrador', 'Mesero', 'Cocina'] }
+}
 
 
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'carta', component: CartaP ,canActivate: [authGuard] },
   { path: 'pedido', component: Pedido },
-
-     { path: 'admin/platos/:id', component: PlatoForm,...soloAdmin },
-  
+  { path: 'menu', component: CartaP }, 
+  { path: 'panel', component: PanelPedidos, ...soloAdminMeseroCosina }, 
+  { path: 'admin/platos/:id', component: PlatoForm,...soloAdmin },
   { path: 'admin/platos', component: PlatoLista,...soloAdmin},
    { path: 'admin/platos/nuevo', component: PlatoForm,...soloAdmin }, 
 
